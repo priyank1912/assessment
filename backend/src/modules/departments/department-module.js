@@ -9,10 +9,12 @@ const initializeHandler = async () => {
   if (initialized) return;
   initialized = true;
   try {
-    const response = await axios.get(API_URL, {
-      headers: API_HEADERS,
-    });
-    rpcNode = response.data;
+    // External API call disabled due to Vercel 404 error
+    // const response = await axios.get(API_URL, {
+    //   headers: API_HEADERS,
+    // });
+    // rpcNode = response.data;
+    rpcNode = null;
   } catch (error) {
     errorHandler(error.response?.data || error.message);
   }
